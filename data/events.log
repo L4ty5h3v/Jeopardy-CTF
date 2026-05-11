@@ -1,0 +1,8 @@
+2026-05-11T14:22:01Z INFO auth login success user=analyst1 src=10.20.1.14
+2026-05-11T14:25:47Z WARN web waf blocked path=/owa/auth.owa src=185.44.9.2
+2026-05-11T14:29:55Z CRIT edr malware quarantined host=wkstn-044
+2026-05-11T14:31:13Z WARN vpn repeated otp failure user=backup-ops src=91.240.118.17
+2026-05-11T14:35:49Z INFO mail transport delayed queue=mx-east-3
+2026-05-11T14:37:02Z WARN proxy suspicious download url=/pub/update.iso sha256=45e4d1...
+2026-05-11T14:41:26Z CRIT ids lateral movement signature=wmic_remote_exec src=10.20.55.10
+2026-05-11T14:44:40Z INFO asset inventory sync completed nodes=218

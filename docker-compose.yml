@@ -1,0 +1,8 @@
+services:
+  socatastrophe:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      FLAG: ${FLAG:-HITS{demo_flag_for_local_testing}}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SOCatastrophe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Internal SOC dashboard</p>
+          <h1>SOCatastrophe</h1>
+          <p class="subtitle">Review recent incidents and search consolidated security events.</p>
+        </div>
+        <div class="status-card">
+          <span class="status-label">Pipeline mode</span>
+          <strong>Sandboxed log filter</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <form class="search-form" method="get">
+          <label for="q">Filter logs</label>
+          <div class="search-row">
+            <input id="q" name="q" type="text" value="{{ query }}" placeholder="Try src=, waf, host=..." autocomplete="off">
+            <button type="submit">Apply</button>
+          </div>
+        </form>
+
+        <div class="results-header">
+          <h2>{% if query %}Filtered events{% else %}Recent events{% endif %}</h2>
+          <span>{{ events|length }} rows</span>
+        </div>
+
+        <div class="log-list">
+          {% for event in events %}
+          <article class="log-line">{{ event }}</article>
+          {% else %}
+          <article class="log-line empty">No events matched the current filter.</article>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
