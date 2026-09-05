@@ -408,11 +408,13 @@ function Review({ state, text, update, setScreen }) {
 }
 
 function Table({ text, lang, people, picks, left, intros, onOpen, onLang }) {
+  const seated = [...people].sort((a, b) => Number(picks.includes(b.id)) - Number(picks.includes(a.id)))
+
   return (
     <div className="scroll">
       <div className="topbar">
         <div className="brand">
-          <b>{text.tableTitle}</b>
+          <h2>{text.tableTitle}</h2>
           <span>{text.left(left)}</span>
         </div>
         <button className="lang" onClick={onLang}>
@@ -421,7 +423,7 @@ function Table({ text, lang, people, picks, left, intros, onOpen, onLang }) {
       </div>
       <p>{text.tableLead(people.length, picks.length)}</p>
       <div className="stack" style={{ marginTop: 16 }}>
-        {people.map((person) => {
+        {seated.map((person) => {
           const intro = intros.find((item) => item.personId === person.id)
           const picked = picks.includes(person.id)
           return (
@@ -437,6 +439,7 @@ function Table({ text, lang, people, picks, left, intros, onOpen, onLang }) {
                   </div>
                   <div className="meta">
                     <span>{person.city[lang]}</span>
+                    <span>·</span>
                     <span>{person.onlineOk ? text.online : text.cityOnly}</span>
                   </div>
                 </div>
@@ -623,7 +626,7 @@ function Chat({ text, lang, person, thread, intro, onBack, onSend }) {
           >
             {text.askMc}
           </button>
-          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder={text.placeholder} />
+          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder={text.messagePlaceholder} />
           <button className="btn teal" type="submit">
             {text.send}
           </button>
@@ -655,6 +658,7 @@ function Me({ state, text, onLang, onReset }) {
               </h2>
               <div className="meta">
                 <span>{user.city}</span>
+                <span>·</span>
                 <span>{text.gender[user.gender]}</span>
               </div>
             </div>

@@ -96,9 +96,10 @@ export function writeCard(user, lang) {
       : { women: 'a woman', men: 'a man', everyone: 'someone who can actually talk' }
 
   if (lang === 'ru') {
+    const missed = (user.missed || 'Человек, которого не видно с первого кадра').replace(/[.!?…]$/, '')
     return {
       headline: `${user.name}, ${user.age} · не свайп, а стол`,
-      about: `${user.missed || 'Человек, которого не видно с первого кадра.'} Живу в ${user.city}. ${
+      about: `${missed}. ${user.city}. ${
         user.onlineOk ? 'Можно начать в чате.' : 'Хочу скорее живую встречу.'
       }`,
       looking: `Ищу ${who[user.seeking]}. Не надо: ${user.dealbreaker || 'игры и пустые «привет»'}.`,
@@ -130,7 +131,7 @@ export function mcHint(person, lang) {
 
 export function suggestReply(person, lang) {
   if (lang === 'ru') {
-    return `Мне откликнулось, как ты пишешь про ${person.tags.ru[0]}. Расскажи, как выглядит твой обычный вечер — без версии для анкеты.`
+    return `Мне откликнулось про «${person.tags.ru[0]}». Расскажи, как выглядит твой обычный вечер — без версии для анкеты.`
   }
   return `I liked how you write about ${person.tags.en[0]}. What does a normal evening look like — not the bio version?`
 }
